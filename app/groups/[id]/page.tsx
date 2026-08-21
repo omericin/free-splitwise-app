@@ -87,11 +87,10 @@ export default function GroupPage({
     setCopied(false);
   };
 
-  const copyLink = async () => {
+  const copyCode = async () => {
     if (!inviteCode) return;
-    const url = `${window.location.origin}/join/${inviteCode}`;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(inviteCode);
     } catch {}
     setCopied(true);
   };
@@ -299,19 +298,19 @@ export default function GroupPage({
               <p className="font-medium text-sm">Gruba davet et</p>
               {!inviteCode ? (
                 <Button variant="secondary" className="w-full" onClick={makeInvite}>
-                  Davet Bağlantısı Oluştur
+                  Davet Kodu Oluştur
                 </Button>
               ) : (
                 <div className="space-y-2">
                   <p className="text-xs text-zinc-400">
-                    Bu bağlantıyı paylaş, arkadaşın gruba katılsın:
+                    Bu kodu paylaş, arkadaşın uygulama içinde &quot;Davet Koduyla Katıl&quot;dan gruba girsin:
                   </p>
-                  <code className="block text-xs bg-zinc-100 dark:bg-zinc-800 rounded-lg p-2.5 break-all select-all">
-                    {typeof window !== "undefined" ? `${window.location.origin}/join/${inviteCode}` : ""}
+                  <code className="block text-center text-xl font-mono tracking-[0.3em] bg-zinc-100 dark:bg-zinc-800 rounded-lg p-3 select-all">
+                    {inviteCode}
                   </code>
                   <div className="flex gap-2">
-                    <Button variant="secondary" className="flex-1" onClick={copyLink}>
-                      {copied ? "✓ Kopyalandı" : "Bağlantıyı Kopyala"}
+                    <Button variant="secondary" className="flex-1" onClick={copyCode}>
+                      {copied ? "✓ Kopyalandı" : "Kodu Kopyala"}
                     </Button>
                     <Button variant="ghost" onClick={() => setInviteCode(null)}>
                       Kapat
