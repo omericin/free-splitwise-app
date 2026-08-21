@@ -81,7 +81,7 @@ export default function GroupsPage() {
         }
       />
       <main className="max-w-lg mx-auto px-4 py-4 space-y-3">
-        <Card className="p-4 flex items-center justify-between bg-emerald-600 dark:bg-emerald-700 !border-emerald-700/30 text-white">
+        <Card className="p-4 flex items-center justify-between !bg-emerald-600 dark:!bg-emerald-700 !border-emerald-700/30 text-white">
           <div>
             <p className="text-xs text-emerald-100">Toplam bakiyen</p>
             <p className="text-2xl font-bold mt-0.5">{formatCents(total)}</p>
@@ -141,7 +141,7 @@ export default function GroupsPage() {
               setJoinError(null);
               setShowJoin(true);
             }}
-            className="fixed bottom-20 left-4 z-40 w-14 h-14 rounded-full bg-surface border border-zinc-200 dark:border-zinc-700 text-emerald-600 dark:text-emerald-400 shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+            className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 z-40 w-14 h-14 rounded-full bg-surface border border-zinc-200 dark:border-zinc-700 text-emerald-600 dark:text-emerald-400 shadow-lg flex items-center justify-center active:scale-95 transition-transform"
             aria-label="Davet koduyla katıl"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
@@ -151,7 +151,7 @@ export default function GroupsPage() {
           </button>
           <Link
             href="/groups/new"
-            className="fixed bottom-20 right-4 z-40 w-14 h-14 rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center active:scale-95 transition-transform"
+            className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 w-14 h-14 rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center active:scale-95 transition-transform"
             aria-label="Yeni grup"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="w-6 h-6">

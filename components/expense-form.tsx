@@ -21,6 +21,13 @@ const MODES: Array<{ id: Mode; label: string }> = [
   { id: "exact", label: "Tam Tutar" },
 ];
 
+const MODE_HINTS: Record<Mode, string> = {
+  equal: "Tutar katılımcılara eşit bölünür.",
+  percentage: "Her kişiye yüzde girilir; toplam %100 olmalı.",
+  shares: 'Kişi başına "pay" ver — tutar paylarla orantılı bölünür. Örn. 2 pay + 1 pay = ⅔ ve ⅓.',
+  exact: "Her kişinin kesin tutarını gir; toplam masrafa eşit olmalı.",
+};
+
 const RECURRENCE: Array<{ id: RecurrenceFreq | "none"; label: string }> = [
   { id: "none", label: "Tek seferlik" },
   { id: "weekly", label: "Haftalık" },
@@ -315,6 +322,7 @@ export function ExpenseForm({
           Arasında nasıl bölüştürülsün?
         </p>
         <Segmented<Mode> value={mode} onChange={setMode} options={MODES} />
+        <p className="mt-1.5 px-1 text-xs text-zinc-400">{MODE_HINTS[mode]}</p>
 
         <Card className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800 overflow-hidden">
           {participants.length === 0 && (
